@@ -1,326 +1,486 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZANA AI - Elite AI Engineer & UI/UX Designer</title>
+    <title>FLKRDSTUDIO - AGI Logistics &amp; Tech Solutions</title>
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Three.js & GSAP Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/",
+          "gsap": "https://unpkg.com/gsap@3.12.5/index.js",
+          "gsap/ScrollTrigger": "https://unpkg.com/gsap@3.12.5/ScrollTrigger.js"
+        }
+      }
+    </script>
+
     <style>
         :root {
-            --primary-color: #6D28D9;      /* Violet 700 */
-            --secondary-color: #111827;   /* Gray 900 */
-            --background-color: #F9FAFB;  /* Gray 50 */
-            --accent-color: #3B82F6;       /* Blue 500 */
-            --gradient-start: #8B5CF6;    /* Violet 500 */
-            --gradient-end: #3B82F6;       /* Blue 500 */
+            --background-color: #030014;
+            --primary-glow: #00f2ea;
+            --secondary-glow: #7f5af0;
+            --text-primary: #ffffff;
+            --text-secondary: #a7a7a7;
+            --card-bg: rgba(16, 15, 34, 0.5);
+            --card-border: rgba(127, 90, 240, 0.3);
         }
+
+        /* Base Styles */
         html {
             scroll-behavior: smooth;
         }
         body {
-            font-family: 'Inter', sans-serif;
             background-color: var(--background-color);
-            color: var(--secondary-color);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
             font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
         }
-        .gradient-text {
-            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .shimmer-button {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .shimmer-button::before {
-            content: '';
-            position: absolute;
+        
+        /* 3D Canvas Styling */
+        #three-canvas {
+            position: fixed;
             top: 0;
-            left: -150%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transition: left 0.8s ease;
+            left: 0;
+            outline: none;
+            z-index: -1;
         }
-        .shimmer-button:hover::before {
-            left: 150%;
+        
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform, box-shadow;
         }
-        .shimmer-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.1);
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px var(--card-border), 0 0 10px var(--secondary-glow);
         }
 
-        /* On-scroll reveal animations */
-        .revealable {
+        /* Language Switcher Styling */
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background-color: var(--secondary-glow);
+            color: var(--text-primary);
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+        .fade-in-section {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(40px);
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
             will-change: opacity, transform;
         }
-        .revealable.is-visible {
+        .fade-in-section.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
         
-        /* Typing effect cursor */
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2em;
-            background-color: var(--primary-color);
-            animation: blink 0.7s infinite;
-            margin-left: 4px;
-            position: relative;
-            top: 4px;
+        /* Custom scrollbar for a futuristic feel */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        ::-webkit-scrollbar-track {
+            background: var(--background-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-glow);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-glow);
         }
     </style>
 </head>
-<body class="bg-gray-50">
+<body>
 
-    <!-- Header -->
-    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-gray-200/80">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-gray-800">
-                ZANA <span class="text-violet-700">AI</span>
-            </a>
-            <nav class="hidden md:flex space-x-8 items-center">
-                <a href="#features" class="text-gray-600 hover:text-violet-700 transition-colors">Features</a>
-                <a href="#about" class="text-gray-600 hover:text-violet-700 transition-colors">About</a>
-                <a href="#contact" class="text-gray-600 hover:text-violet-700 transition-colors">Contact</a>
+    <canvas id="three-canvas"></canvas>
+    
+    <header class="fixed top-0 left-0 right-0 z-50 py-4 backdrop-blur-md bg-black/20 border-b border-gray-800">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider">FLKRD<span class="text-[var(--primary-glow)]">STUDIO</span></h1>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#features" class="hover:text-[var(--primary-glow)] transition-colors" lang="en">Features</a>
+                <a href="#features" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ku">تایبەتمەندییەکان</a>
+                <a href="#features" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ar">الميزات</a>
+                
+                <a href="#solutions" class="hover:text-[var(--primary-glow)] transition-colors" lang="en">Solutions</a>
+                <a href="#solutions" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ku">چارەسەرەکان</a>
+                <a href="#solutions" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ar">الحلول</a>
+                
+                <a href="#about" class="hover:text-[var(--primary-glow)] transition-colors" lang="en">About</a>
+                <a href="#about" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ku">دەربارە</a>
+                <a href="#about" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ar">حولنا</a>
+                
+                <a href="#contact" class="hover:text-[var(--primary-glow)] transition-colors" lang="en">Contact</a>
+                <a href="#contact" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ku">پەیوەندی</a>
+                <a href="#contact" class="hover:text-[var(--primary-glow)] transition-colors hidden" lang="ar">اتصل بنا</a>
             </nav>
-            <a href="#contact" class="hidden md:inline-block bg-violet-700 text-white font-medium py-2 px-5 rounded-lg hover:bg-violet-800 transition-colors">Start a Project</a>
-            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-gray-200/80">
-            <a href="#features" class="block py-2 text-gray-600 hover:text-violet-700">Features</a>
-            <a href="#about" class="block py-2 text-gray-600 hover:text-violet-700">About</a>
-            <a href="#contact" class="block py-2 text-gray-600 hover:text-violet-700">Contact</a>
-            <a href="#contact" class="block mt-4 bg-violet-700 text-white text-center font-medium py-2 px-5 rounded-lg hover:bg-violet-800">Start a Project</a>
         </div>
     </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="relative pt-32 pb-20 md:pt-48 md:pb-28 overflow-hidden">
-             <div class="absolute inset-0 bg-grid-gray-200/50 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
-            <div class="container mx-auto px-6 relative">
-                <div class="grid md:grid-cols-2 gap-10 items-center">
-                    <div class="text-center md:text-left">
-                        <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight revealable">
-                            Intelligent Design, <span class="gradient-text">Flawless Code.</span>
-                        </h1>
-                        <p id="typing-effect" class="mt-6 text-lg text-gray-600 max-w-lg mx-auto md:mx-0 min-h-[56px] revealable" style="transition-delay: 200ms;">
-                            <span class="typing-cursor"></span>
-                        </p>
-                        <div class="mt-10 flex justify-center md:justify-start gap-4 revealable" style="transition-delay: 400ms;">
-                            <a href="#contact" class="shimmer-button text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg shadow-violet-500/30">
-                                Build Your Vision
-                            </a>
-                        </div>
-                    </div>
-                    <div class="hidden md:block revealable" style="transition-delay: 300ms;">
-                        <!-- AI/Code Themed SVG Illustration -->
-                        <svg class="w-full h-auto" viewBox="0 0 552 423" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="552" height="423" rx="20" fill="url(#paint0_linear_10_2)"/>
-                            <rect x="25" y="47" width="131" height="15" rx="7.5" fill="white" fill-opacity="0.5"/>
-                            <rect x="25" y="80" width="414" height="26" rx="13" fill="white"/>
-                            <rect x="452" y="80" width="75" height="26" rx="13" fill="white"/>
-                            <rect x="25" y="129" width="502" height="26" rx="13" fill="white"/>
-                            <rect x="25" y="178" width="223" height="26" rx="13" fill="white"/>
-                            <rect x="260" y="178" width="150" height="26" rx="13" fill="white" fill-opacity="0.5"/>
-                            <rect x="25" y="249" width="502" height="149" rx="13" fill="white" fill-opacity="0.2"/>
-                            <path d="M51.1338 290.5L62.7338 302.5L86.7338 278.5" stroke="#F9FAFB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="110" y="285" width="289" height="15" rx="7.5" fill="#F9FAFB"/>
-                            <path d="M51.1338 351.5L62.7338 363.5L86.7338 339.5" stroke="#F9FAFB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="110" y="346" width="180" height="15" rx="7.5" fill="#F9FAFB" fill-opacity="0.6"/>
-                            <defs>
-                            <linearGradient id="paint0_linear_10_2" x1="0" y1="0" x2="552" y2="423" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#8B5CF6"/>
-                            <stop offset="1" stop-color="#3B82F6"/>
-                            </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main class="relative z-10">
 
-        <!-- Social Proof Section -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-6 revealable">
-                <p class="text-center text-gray-500 font-medium uppercase tracking-widest">Trusted by Innovators</p>
-                <div class="mt-8 flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-70">
-                    <img src="https://tailwindui.com/img/logos/158x48/transistor-logo-gray-900.svg" alt="Transistor Logo" class="h-8">
-                    <img src="https://tailwindui.com/img/logos/158x48/reform-logo-gray-900.svg" alt="Reform Logo" class="h-8">
-                    <img src="https://tailwindui.com/img/logos/158x48/tuple-logo-gray-900.svg" alt="Tuple Logo" class="h-8">
-                    <img src="https://tailwindui.com/img/logos/158x48/savvycal-logo-gray-900.svg" alt="SavvyCal Logo" class="h-8">
-                    <img src="https://tailwindui.com/img/logos/158x48/statamic-logo-gray-900.svg" alt="Statamic Logo" class="h-8">
-                </div>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center text-center px-6">
+            <div class="max-w-4xl">
+                <h2 class="text-5xl md:text-7xl font-extrabold tracking-tight" lang="en">The Future of Global Logistics</h2>
+                <h2 class="text-5xl md:text-7xl font-extrabold tracking-tight hidden" lang="ku">داهاتووی لۆجستی جیهانی</h2>
+                <h2 class="text-5xl md:text-7xl font-extrabold tracking-tight hidden" lang="ar">مستقبل اللوجستيات العالمية</h2>
+                
+                <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-[var(--text-secondary)]" lang="en">Harnessing AGI to build autonomous, intelligent, and hyper-efficient supply chains for a connected world.</p>
+                <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-[var(--text-secondary)] hidden" lang="ku">بەکارهێنانی زیرەکی گشتیی دەستکرد بۆ دروستکردنی زنجیرەی دابینکردنی سەربەخۆ، زیرەک و زۆر کارا بۆ جیهانێکی پێکەوەبەستراو.</p>
+                <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-[var(--text-secondary)] hidden" lang="ar">تسخير الذكاء الاصطناعي العام لبناء سلاسل توريد مستقلة وذكية وعالية الكفاءة لعالم مترابط.</p>
             </div>
         </section>
 
         <!-- Features Section -->
-        <section id="features" class="py-20 md:py-28">
+        <section id="features" class="py-24 fade-in-section">
             <div class="container mx-auto px-6">
                 <div class="text-center max-w-3xl mx-auto">
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 revealable">The Future of Development is Here.</h2>
-                    <p class="mt-5 text-lg text-gray-600 revealable">ZANA AI functions as a complete engineering and design team, streamlined into one powerful entity.</p>
+                    <h3 class="text-4xl font-bold" lang="en">Core Capabilities</h3>
+                    <h3 class="text-4xl font-bold hidden" lang="ku">توانا سەرەکییەکان</h3>
+                    <h3 class="text-4xl font-bold hidden" lang="ar">القدرات الأساسية</h3>
+                    
+                    <p class="mt-4 text-[var(--text-secondary)]" lang="en">Our platform is built on three pillars of innovation.</p>
+                    <p class="mt-4 text-[var(--text-secondary)] hidden" lang="ku">پلاتفۆرمەکەمان لەسەر سێ پایەی داهێنان بنیات نراوە.</p>
+                    <p class="mt-4 text-[var(--text-secondary)] hidden" lang="ar">منصتنا مبنية على ثلاث ركائز من الابتكار.</p>
                 </div>
-                <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Feature Card 1 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable">
-                        <div class="bg-violet-100 text-violet-700 rounded-full h-12 w-12 flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        </div>
-                        <h3 class="mt-6 text-xl font-bold">Instant Creation</h3>
-                        <p class="mt-2 text-gray-600">From a single prompt to a fully functional, production-grade web application in minutes. Experience unparalleled development velocity.</p>
+                <div class="mt-16 grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)]" lang="en">Autonomous Networks</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ku">تۆڕە سەربەخۆکان</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ar">الشبكات المستقلة</h4>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)]" lang="en">Self-optimizing routes and predictive maintenance.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ku">ڕێڕەوی خۆکار-باشترکردن و چاکسازیی پێشبینیکراو.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ar">مسارات ذاتية التحسين وصيانة تنبؤية.</p>
                     </div>
-                    <!-- Feature Card 2 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable" style="transition-delay: 200ms;">
-                        <div class="bg-violet-100 text-violet-700 rounded-full h-12 w-12 flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        </div>
-                        <h3 class="mt-6 text-xl font-bold">Elite UI/UX Design</h3>
-                        <p class="mt-2 text-gray-600">Inspired by top-tier SaaS aesthetics, every creation is modern, accessible, and designed for a high-performance user experience.</p>
+                    <!-- Feature 2 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)]" lang="en">Real-Time Analytics</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ku">شیکاریی ڕاستەوخۆ</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ar">تحليلات في الوقت الفعلي</h4>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)]" lang="en">Instant insights into every node of your supply chain.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ku">تێڕوانینی دەستبەجێ بۆ هەر گرێیەکی زنجیرەی دابینکردنەکەت.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ar">رؤى فورية في كل عقدة من سلسلة التوريد الخاصة بك.</p>
                     </div>
-                    <!-- Feature Card 3 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable" style="transition-delay: 400ms;">
-                         <svg class="w-6 h-6 bg-violet-100 text-violet-700 rounded-full p-3 box-content" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        <h3 class="mt-6 text-xl font-bold">Flawless Codebase</h3>
-                        <p class="mt-2 text-gray-600">Clean, semantic HTML, modern Tailwind CSS, and efficient vanilla JavaScript, all in a single, perfectly organized file.</p>
+                    <!-- Feature 3 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)]" lang="en">Predictive Logistics</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ku">لۆجستی پێشبینیکراو</h4>
+                        <h4 class="text-xl font-bold text-[var(--primary-glow)] hidden" lang="ar">اللوجستيات التنبؤية</h4>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)]" lang="en">Anticipate demand and preempt disruptions before they happen.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ku">پێشبینیی خواست بکە و پێش تێکچوونەکان بگرە پێش ئەوەی ڕووبدەن.</p>
+                        <p class="mt-2 text-sm text-[var(--text-secondary)] hidden" lang="ar">توقع الطلب واستباق الاضطرابات قبل حدوثها.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 md:py-28 bg-white">
-             <div class="container mx-auto px-6">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div class="revealable">
-                        <img class="rounded-xl shadow-2xl w-full" src="https://images.unsplash.com/photo-1599658880280-37059a4907a5?q=80&w=2070&auto=format&fit=crop" alt="Abstract representation of Zana Faruq's creative workspace">
+        <!-- Solutions Section -->
+        <section id="solutions" class="py-24 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h3 class="text-4xl font-bold" lang="en">A Unified Global Solution</h3>
+                        <h3 class="text-4xl font-bold hidden" lang="ku">چارەسەرێکی یەکگرتووی جیهانی</h3>
+                        <h3 class="text-4xl font-bold hidden" lang="ar">حل عالمي موحد</h3>
+                        
+                        <p class="mt-4 text-[var(--text-secondary)]" lang="en">Our AI-powered operating system integrates seamlessly with existing infrastructure, creating a single source of truth for your entire global operation. From manufacturing floors to final-mile delivery, gain unprecedented visibility and control.</p>
+                        <p class="mt-4 text-[var(--text-secondary)] hidden" lang="ku">سیستەمی کارپێکردنی زیرەکیمان بەبێ کێشە لەگەڵ ژێرخانی ئێستا یەکدەگرێت، سەرچاوەیەکی ڕاستی بۆ تەواوی کارە جیهانییەکانت دروست دەکات. لە هۆڵەکانی بەرهەمهێنانەوە تا گەیاندنی کۆتایی، بینین و کۆنترۆڵی بێوێنە بەدەستبهێنە.</p>
+                        <p class="mt-4 text-[var(--text-secondary)] hidden" lang="ar">يتكامل نظام التشغيل الخاص بنا والمدعوم بالذكاء الاصطناعي بسلاسة مع البنية التحتية الحالية، مما يخلق مصدرًا واحدًا للحقيقة لعملياتك العالمية بأكملها. من طوابق التصنيع إلى تسليم الميل الأخير، احصل على رؤية وتحكم غير مسبوقين.</p>
                     </div>
-                    <div class="revealable" style="transition-delay: 200ms;">
-                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900">The Mind Behind the AI.</h2>
-                        <p class="mt-5 text-lg text-gray-600">ZANA AI is an advanced AI assistant created by <span class="font-bold text-violet-700">Zana Faruq</span> through FLKRDSTUDIO. The mission is to merge the power of artificial intelligence with the finesse of world-class design and engineering, making elite web development accessible to everyone.</p>
-                        <p class="mt-4 text-gray-600">Every line of code and every design choice is guided by principles of clarity, performance, and aesthetic excellence. ZANA AI doesn't just build websites; it crafts digital experiences.</p>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h4 class="text-lg font-bold" lang="en">Key Outcomes</h4>
+                        <h4 class="text-lg font-bold hidden" lang="ku">ئەنجامە سەرەکییەکان</h4>
+                        <h4 class="text-lg font-bold hidden" lang="ar">النتائج الرئيسية</h4>
+                        <ul class="mt-4 space-y-3 text-[var(--text-secondary)]">
+                            <li lang="en">› 40% Reduction in Transit Times</li><li lang="ku" class="hidden">› کەمکردنەوەی ٤٠٪ لە کاتی گواستنەوە</li><li lang="ar" class="hidden">› تقليل ٤٠٪ في أوقات النقل</li>
+                            <li lang="en">› 99.9% Accuracy in Demand Forecasting</li><li lang="ku" class="hidden">› ٩٩.٩٪ وردبینی لە پێشبینی کردنی خواست</li><li lang="ar" class="hidden">› دقة ٩٩.٩٪ في توقعات الطلب</li>
+                            <li lang="en">› 25% Increase in Asset Utilization</li><li lang="ku" class="hidden">› زیادکردنی ٢٥٪ لە بەکارهێنانی ساماندا</li><li lang="ar" class="hidden">› زيادة ٢٥٪ في استخدام الأصول</li>
+                        </ul>
                     </div>
                 </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="py-24 fade-in-section">
+             <div class="container mx-auto px-6 text-center">
+                <h3 class="text-4xl font-bold" lang="en">About Us</h3>
+                <h3 class="text-4xl font-bold hidden" lang="ku">دەربارەی ئێمە</h3>
+                <h3 class="text-4xl font-bold hidden" lang="ar">من نحن</h3>
+                
+                <p class="mt-4 max-w-3xl mx-auto text-[var(--text-secondary)]" lang="en">Founded by a team of AI researchers and logistics veterans, FLKRDSTUDIO is dedicated to solving the most complex challenges in global trade. We believe technology should create a more resilient, efficient, and sustainable world.</p>
+                <p class="mt-4 max-w-3xl mx-auto text-[var(--text-secondary)] hidden" lang="ku">FLKRDSTUDIO لەلایەن تیمێک لە توێژەرانی زیرەکیی دەستکرد و شارەزایانی لۆجستیک دامەزراوە، و تەرخانکراوە بۆ چارەسەرکردنی ئاڵۆزترین کێشەکان لە بازرگانیی جیهانیدا. ئێمە باوەڕمان وایە تەکنەلۆژیا دەبێت جیهانێکی خۆڕاگرتر، کاراتر و بەردەوامتر دروست بکات.</p>
+                <p class="mt-4 max-w-3xl mx-auto text-[var(--text-secondary)] hidden" lang="ar">تأسست FLKRDSTUDIO على يد فريق من باحثي الذكاء الاصطناعي وخبراء الخدمات اللوجستية، وهي مكرسة لحل أكثر التحديات تعقيدًا في التجارة العالمية. نحن نؤمن بأن التكنولوجيا يجب أن تخلق عالمًا أكثر مرونة وكفاءة واستدامة.</p>
              </div>
         </section>
 
-        <!-- CTA Section -->
-        <section id="contact" class="bg-gray-100">
-            <div class="container mx-auto px-6 py-20 md:py-24 text-center">
-                <div class="max-w-3xl mx-auto">
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 revealable">Ready to build something exceptional?</h2>
-                    <p class="mt-5 text-lg text-gray-600 revealable" style="transition-delay: 200ms;">
-                        Turn your idea into a production-ready reality. Provide a prompt and let ZANA AI handle the rest.
-                    </p>
-                    <div class="mt-10 revealable" style="transition-delay: 400ms;">
-                        <a href="#" class="shimmer-button text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg shadow-violet-500/40">
-                            Start Your Project Now
-                        </a>
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h3 class="text-4xl font-bold" lang="en">Trusted by Industry Leaders</h3>
+                    <h3 class="text-4xl font-bold hidden" lang="ku">متمانەپێکراوی پێشەنگانی پیشەسازی</h3>
+                    <h3 class="text-4xl font-bold hidden" lang="ar">موثوق به من قبل قادة الصناعة</h3>
+                </div>
+                <div class="mt-16 grid lg:grid-cols-2 gap-8">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <p class="text-[var(--text-secondary)]" lang="en">"Their platform completely transformed our supply chain. Visibility is at an all-time high, and costs are down 30%."</p>
+                        <p class="text-[var(--text-secondary)] hidden" lang="ku">"پلاتفۆرمەکەیان بە تەواوی زنجیرەی دابینکردنی ئێمەی گۆڕی. بینین لە بەرزترین ئاستدایە، و تێچووەکان ٣٠٪ کەمبوونەتەوە."</p>
+                        <p class="text-[var(--text-secondary)] hidden" lang="ar">"لقد غيرت منصتهم سلسلة التوريد لدينا بالكامل. الرؤية في أعلى مستوياتها على الإطلاق، وانخفضت التكاليف بنسبة ٣٠٪."</p>
+                        <p class="mt-4 font-bold text-right">- CEO, Global Manufacturing Inc.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <p class="text-[var(--text-secondary)]" lang="en">"The predictive analytics are a game-changer. We can now preemptively address issues that would have taken us weeks to solve."</p>
+                        <p class="text-[var(--text-secondary)] hidden" lang="ku">"شیکارییە پێشبینیکراوەکان گۆڕانکارییەکی گەورەن. ئێستا دەتوانین پێشوەختە ئەو کێشانە چارەسەر بکەین کە هەفتانێکی دەخایاند بۆ چارەسەرکردنیان."</p>
+                        <p class="text-[var(--text-secondary)] hidden" lang="ar">"التحليلات التنبؤية غيرت قواعد اللعبة. يمكننا الآن معالجة المشكلات بشكل استباقي والتي كانت ستستغرق أسابيع لحلها."</p>
+                        <p class="mt-4 font-bold text-right">- COO, Intercontinental Shipping</p>
                     </div>
                 </div>
             </div>
         </section>
-    </main>
 
-    <!-- Footer -->
-    <footer class="bg-secondary-color text-gray-400">
-        <div class="container mx-auto px-6 py-16">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-2">
-                    <h3 class="text-2xl font-bold text-white mb-4">ZANA <span class="text-violet-500">AI</span></h3>
-                    <p class="text-sm max-w-sm">An elite Senior Principal AI Engineer and world-class UI/UX designer by Zana Faruq. Creating flawless, single-file web applications from a single prompt.</p>
-                </div>
-                <div>
-                    <h4 class="font-semibold text-white mb-4 tracking-wide">Links</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
-                    </ul>
-                </div>
-                 <div>
-                    <h4 class="font-semibold text-white mb-4 tracking-wide">Legal</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
-                    </ul>
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="glass-card max-w-3xl mx-auto p-8 md:p-12 rounded-2xl">
+                    <h3 class="text-3xl font-bold text-center" lang="en">Build the Future With Us</h3>
+                    <h3 class="text-3xl font-bold text-center hidden" lang="ku">داهاتوو لەگەڵ ئێمە بنیاد بنێ</h3>
+                    <h3 class="text-3xl font-bold text-center hidden" lang="ar">ابنِ المستقبل معنا</h3>
+                    
+                    <p class="mt-4 text-center text-[var(--text-secondary)]" lang="en">Ready to revolutionize your logistics? Get in touch.</p>
+                    <p class="mt-4 text-center text-[var(--text-secondary)] hidden" lang="ku">ئامادەیت شۆڕشێک لە لۆجستیکەکەتدا بکەیت؟ پەیوەندیمان پێوە بکە.</p>
+                    <p class="mt-4 text-center text-[var(--text-secondary)] hidden" lang="ar">هل أنت مستعد لإحداث ثورة في الخدمات اللوجستية الخاصة بك؟ تواصل معنا.</p>
+
+                    <form class="mt-8 space-y-6">
+                        <input class="w-full bg-black/30 border border-[var(--card-border)] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-glow)]" type="email" placeholder="your.email@company.com">
+                        <textarea class="w-full bg-black/30 border border-[var(--card-border)] rounded-lg p-3 h-32 focus:outline-none focus:ring-2 focus:ring-[var(--primary-glow)]" placeholder="Your message..."></textarea>
+                        <button type="submit" class="w-full py-3 bg-[var(--secondary-glow)] rounded-lg font-bold hover:bg-opacity-80 transition-all" lang="en">Send Inquiry</button>
+                        <button type="submit" class="w-full py-3 bg-[var(--secondary-glow)] rounded-lg font-bold hover:bg-opacity-80 transition-all hidden" lang="ku">ناردنی داواکاری</button>
+                        <button type="submit" class="w-full py-3 bg-[var(--secondary-glow)] rounded-lg font-bold hover:bg-opacity-80 transition-all hidden" lang="ar">إرسال استفسار</button>
+                    </form>
                 </div>
             </div>
-            <div class="mt-12 pt-8 border-t border-gray-700 text-center text-sm">
-                <p>&copy; 2025 ZANA AI. A FLKRDSTUDIO Creation by Zana Faruq.</p>
+        </section>
+
+    </main>
+    
+    <footer class="py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-sm text-[var(--text-secondary)]">&copy; 2025 FLKRDSTUDIO. All rights reserved.</p>
+            <div id="language-switcher" class="flex items-center gap-4">
+                <button data-lang="en" class="lang-btn active">English</button>
+                <button data-lang="ku" class="lang-btn">کوردی</button>
+                <button data-lang="ar" class="lang-btn">العربية</button>
             </div>
         </div>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- Mobile Menu Toggle ---
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            mobileMenu.addEventListener('click', (event) => {
-                if (event.target.tagName === 'A') {
-                    mobileMenu.classList.add('hidden');
-                }
-            });
 
-            // --- On-Scroll Reveal Animation ---
-            const revealableElements = document.querySelectorAll('.revealable');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-            revealableElements.forEach(element => {
-                observer.observe(element);
-            });
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import gsap from 'gsap';
+        import ScrollTrigger from 'gsap/ScrollTrigger';
 
-            // --- "Wow Factor" Typing Effect ---
-            const typingElement = document.getElementById('typing-effect');
-            const textToType = "ZANA AI, your Senior Principal AI Engineer, crafts production-grade web applications from a single user prompt.";
-            let charIndex = 0;
-            
-            function type() {
-                if (charIndex < textToType.length) {
-                    typingElement.innerHTML = textToType.substring(0, charIndex + 1) + '<span class="typing-cursor"></span>';
-                    charIndex++;
-                    setTimeout(type, 50);
-                } else {
-                    // Remove cursor blinking after typing is complete
-                    typingElement.querySelector('.typing-cursor').style.animation = 'none';
-                    typingElement.querySelector('.typing-cursor').style.opacity = '0';
-                }
-            }
-            // Start typing after a short delay
-            setTimeout(type, 800);
+        // --- 1. Three.js Scene Setup ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: document.querySelector('#three-canvas'),
+            antialias: true,
+            alpha: true 
         });
-    </script>
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+        // --- Post-processing for Glow Effect ---
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        bloomPass.threshold = 0;
+        bloomPass.strength = 1.2; // glow intensity
+        bloomPass.radius = 0.5;
+        
+        const composer = new EffectComposer(renderer);
+        composer.addPass(renderScene);
+        composer.addPass(bloomPass);
+
+        // --- 3D Globe ---
+        const globeGeometry = new THREE.IcosahedronGeometry(1.5, 15);
+        const globeMaterial = new THREE.MeshStandardMaterial({
+            color: 0x7f5af0,
+            wireframe: true,
+            emissive: 0x00f2ea,
+            emissiveIntensity: 0.5,
+        });
+        const globe = new THREE.Mesh(globeGeometry, globeMaterial);
+        scene.add(globe);
+
+        // --- Particle Background ---
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 20;
+        }
+        const particlesGeometry = new THREE.BufferGeometry();
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.015,
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.5
+        });
+        const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particleSystem);
+        
+        // --- Lighting ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+        scene.add(ambientLight);
+        
+        const pointLight = new THREE.PointLight(0xffffff, 1.0);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // --- Handle Window Resize ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        });
+
+        // --- 2. Mouse Interactivity ---
+        const mouse = new THREE.Vector2();
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // --- Animation Loop ---
+        const clock = new THREE.Clock();
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+            
+            // Default rotation
+            globe.rotation.y = elapsedTime * 0.1;
+            particleSystem.rotation.y = -elapsedTime * 0.05;
+
+            // Mouse move effect
+            gsap.to(camera.position, {
+                x: mouse.x * 0.5,
+                y: mouse.y * 0.5,
+                duration: 2,
+                ease: 'power2.out'
+            });
+            camera.lookAt(scene.position);
+
+            composer.render();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- 3. GSAP Scroll-Based Animation ---
+        gsap.registerPlugin(ScrollTrigger);
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: 'main',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 1.5, // smooth scrubbing
+            }
+        });
+        
+        tl.to(globe.rotation, { x: 1, y: 1.5, z: 1 }, 0);
+        tl.to(globe.scale, { x: 1.2, y: 1.2, z: 1.2 }, 0);
+        tl.to(globe.material.color, { r: 0.0, g: 242/255, b: 234/255 }, 0.5); // change to primary-glow color
+        tl.to(globe.scale, { x: 1, y: 1, z: 1 }, 1);
+
+
+        // --- 4. Content Fade-In Animation on Scroll ---
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- 5. Multi-Language Support ---
+        const langSwitcher = document.getElementById('language-switcher');
+        const langButtons = langSwitcher.querySelectorAll('.lang-btn');
+        const allLangElements = document.querySelectorAll('[lang]');
+
+        function switchLanguage(selectedLang) {
+            // Set document direction
+            document.documentElement.lang = selectedLang;
+            document.documentElement.dir = (selectedLang === 'ar' || selectedLang === 'ku') ? 'rtl' : 'ltr';
+
+            // Toggle element visibility
+            allLangElements.forEach(el => {
+                if (el.getAttribute('lang') === selectedLang) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            
+            // Update active button state
+            langButtons.forEach(btn => {
+                if (btn.dataset.lang === selectedLang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        langSwitcher.addEventListener('click', (e) => {
+            if (e.target.matches('.lang-btn')) {
+                const selectedLang = e.target.dataset.lang;
+                switchLanguage(selectedLang);
+            }
+        });
+        
+        // Initialize with default language on page load
+        switchLanguage('en');
+
+    </script>
 </body>
 </html>
