@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANA AI - Elite AI Engineer & UI/UX Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6D28D9;      /* Violet 700 */
+            --secondary-color: #111827;   /* Gray 900 */
+            --background-color: #F9FAFB;  /* Gray 50 */
+            --accent-color: #3B82F6;       /* Blue 500 */
+            --gradient-start: #8B5CF6;    /* Violet 500 */
+            --gradient-end: #3B82F6;       /* Blue 500 */
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--secondary-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .shimmer-button {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .shimmer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.8s ease;
+        }
+        .shimmer-button:hover::before {
+            left: 150%;
+        }
+        .shimmer-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.1);
+        }
+
+        /* On-scroll reveal animations */
+        .revealable {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .revealable.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Typing effect cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--primary-color);
+            animation: blink 0.7s infinite;
+            margin-left: 4px;
+            position: relative;
+            top: 4px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-gray-200/80">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">
+                ZANA <span class="text-violet-700">AI</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#features" class="text-gray-600 hover:text-violet-700 transition-colors">Features</a>
+                <a href="#about" class="text-gray-600 hover:text-violet-700 transition-colors">About</a>
+                <a href="#contact" class="text-gray-600 hover:text-violet-700 transition-colors">Contact</a>
+            </nav>
+            <a href="#contact" class="hidden md:inline-block bg-violet-700 text-white font-medium py-2 px-5 rounded-lg hover:bg-violet-800 transition-colors">Start a Project</a>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-gray-200/80">
+            <a href="#features" class="block py-2 text-gray-600 hover:text-violet-700">Features</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-violet-700">About</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:text-violet-700">Contact</a>
+            <a href="#contact" class="block mt-4 bg-violet-700 text-white text-center font-medium py-2 px-5 rounded-lg hover:bg-violet-800">Start a Project</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 md:pt-48 md:pb-28 overflow-hidden">
+             <div class="absolute inset-0 bg-grid-gray-200/50 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+            <div class="container mx-auto px-6 relative">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="text-center md:text-left">
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight revealable">
+                            Intelligent Design, <span class="gradient-text">Flawless Code.</span>
+                        </h1>
+                        <p id="typing-effect" class="mt-6 text-lg text-gray-600 max-w-lg mx-auto md:mx-0 min-h-[56px] revealable" style="transition-delay: 200ms;">
+                            <span class="typing-cursor"></span>
+                        </p>
+                        <div class="mt-10 flex justify-center md:justify-start gap-4 revealable" style="transition-delay: 400ms;">
+                            <a href="#contact" class="shimmer-button text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg shadow-violet-500/30">
+                                Build Your Vision
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden md:block revealable" style="transition-delay: 300ms;">
+                        <!-- AI/Code Themed SVG Illustration -->
+                        <svg class="w-full h-auto" viewBox="0 0 552 423" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="552" height="423" rx="20" fill="url(#paint0_linear_10_2)"/>
+                            <rect x="25" y="47" width="131" height="15" rx="7.5" fill="white" fill-opacity="0.5"/>
+                            <rect x="25" y="80" width="414" height="26" rx="13" fill="white"/>
+                            <rect x="452" y="80" width="75" height="26" rx="13" fill="white"/>
+                            <rect x="25" y="129" width="502" height="26" rx="13" fill="white"/>
+                            <rect x="25" y="178" width="223" height="26" rx="13" fill="white"/>
+                            <rect x="260" y="178" width="150" height="26" rx="13" fill="white" fill-opacity="0.5"/>
+                            <rect x="25" y="249" width="502" height="149" rx="13" fill="white" fill-opacity="0.2"/>
+                            <path d="M51.1338 290.5L62.7338 302.5L86.7338 278.5" stroke="#F9FAFB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="110" y="285" width="289" height="15" rx="7.5" fill="#F9FAFB"/>
+                            <path d="M51.1338 351.5L62.7338 363.5L86.7338 339.5" stroke="#F9FAFB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="110" y="346" width="180" height="15" rx="7.5" fill="#F9FAFB" fill-opacity="0.6"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_10_2" x1="0" y1="0" x2="552" y2="423" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8B5CF6"/>
+                            <stop offset="1" stop-color="#3B82F6"/>
+                            </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-6 revealable">
+                <p class="text-center text-gray-500 font-medium uppercase tracking-widest">Trusted by Innovators</p>
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-70">
+                    <img src="https://tailwindui.com/img/logos/158x48/transistor-logo-gray-900.svg" alt="Transistor Logo" class="h-8">
+                    <img src="https://tailwindui.com/img/logos/158x48/reform-logo-gray-900.svg" alt="Reform Logo" class="h-8">
+                    <img src="https://tailwindui.com/img/logos/158x48/tuple-logo-gray-900.svg" alt="Tuple Logo" class="h-8">
+                    <img src="https://tailwindui.com/img/logos/158x48/savvycal-logo-gray-900.svg" alt="SavvyCal Logo" class="h-8">
+                    <img src="https://tailwindui.com/img/logos/158x48/statamic-logo-gray-900.svg" alt="Statamic Logo" class="h-8">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 md:py-28">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 revealable">The Future of Development is Here.</h2>
+                    <p class="mt-5 text-lg text-gray-600 revealable">ZANA AI functions as a complete engineering and design team, streamlined into one powerful entity.</p>
+                </div>
+                <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable">
+                        <div class="bg-violet-100 text-violet-700 rounded-full h-12 w-12 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="mt-6 text-xl font-bold">Instant Creation</h3>
+                        <p class="mt-2 text-gray-600">From a single prompt to a fully functional, production-grade web application in minutes. Experience unparalleled development velocity.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable" style="transition-delay: 200ms;">
+                        <div class="bg-violet-100 text-violet-700 rounded-full h-12 w-12 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h3 class="mt-6 text-xl font-bold">Elite UI/UX Design</h3>
+                        <p class="mt-2 text-gray-600">Inspired by top-tier SaaS aesthetics, every creation is modern, accessible, and designed for a high-performance user experience.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200/80 revealable" style="transition-delay: 400ms;">
+                         <svg class="w-6 h-6 bg-violet-100 text-violet-700 rounded-full p-3 box-content" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        <h3 class="mt-6 text-xl font-bold">Flawless Codebase</h3>
+                        <p class="mt-2 text-gray-600">Clean, semantic HTML, modern Tailwind CSS, and efficient vanilla JavaScript, all in a single, perfectly organized file.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-28 bg-white">
+             <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="revealable">
+                        <img class="rounded-xl shadow-2xl w-full" src="https://images.unsplash.com/photo-1599658880280-37059a4907a5?q=80&w=2070&auto=format&fit=crop" alt="Abstract representation of Zana Faruq's creative workspace">
+                    </div>
+                    <div class="revealable" style="transition-delay: 200ms;">
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900">The Mind Behind the AI.</h2>
+                        <p class="mt-5 text-lg text-gray-600">ZANA AI is an advanced AI assistant created by <span class="font-bold text-violet-700">Zana Faruq</span> through FLKRDSTUDIO. The mission is to merge the power of artificial intelligence with the finesse of world-class design and engineering, making elite web development accessible to everyone.</p>
+                        <p class="mt-4 text-gray-600">Every line of code and every design choice is guided by principles of clarity, performance, and aesthetic excellence. ZANA AI doesn't just build websites; it crafts digital experiences.</p>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="bg-gray-100">
+            <div class="container mx-auto px-6 py-20 md:py-24 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 revealable">Ready to build something exceptional?</h2>
+                    <p class="mt-5 text-lg text-gray-600 revealable" style="transition-delay: 200ms;">
+                        Turn your idea into a production-ready reality. Provide a prompt and let ZANA AI handle the rest.
+                    </p>
+                    <div class="mt-10 revealable" style="transition-delay: 400ms;">
+                        <a href="#" class="shimmer-button text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg shadow-violet-500/40">
+                            Start Your Project Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-color text-gray-400">
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-white mb-4">ZANA <span class="text-violet-500">AI</span></h3>
+                    <p class="text-sm max-w-sm">An elite Senior Principal AI Engineer and world-class UI/UX designer by Zana Faruq. Creating flawless, single-file web applications from a single prompt.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4 tracking-wide">Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold text-white mb-4 tracking-wide">Legal</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-700 text-center text-sm">
+                <p>&copy; 2025 ZANA AI. A FLKRDSTUDIO Creation by Zana Faruq.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.addEventListener('click', (event) => {
+                if (event.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // --- On-Scroll Reveal Animation ---
+            const revealableElements = document.querySelectorAll('.revealable');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealableElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // --- "Wow Factor" Typing Effect ---
+            const typingElement = document.getElementById('typing-effect');
+            const textToType = "ZANA AI, your Senior Principal AI Engineer, crafts production-grade web applications from a single user prompt.";
+            let charIndex = 0;
+            
+            function type() {
+                if (charIndex < textToType.length) {
+                    typingElement.innerHTML = textToType.substring(0, charIndex + 1) + '<span class="typing-cursor"></span>';
+                    charIndex++;
+                    setTimeout(type, 50);
+                } else {
+                    // Remove cursor blinking after typing is complete
+                    typingElement.querySelector('.typing-cursor').style.animation = 'none';
+                    typingElement.querySelector('.typing-cursor').style.opacity = '0';
+                }
+            }
+            // Start typing after a short delay
+            setTimeout(type, 800);
+        });
+    </script>
+
+</body>
+</html>
